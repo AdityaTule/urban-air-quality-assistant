@@ -12,8 +12,10 @@
 <main>
 <section class="top">
  <div>
+  <span class="badge">GenAI-powered, built for smog season</span>
   <h1>Breathe easier through smog season</h1>
   <p class="lead">Tell us the air quality and how your household lives. You get a plan for today, and the reason behind each step.</p>
+  <div class="cta"><a class="btn" href="#profile">Build my plan</a><a class="btn alt" href="https://github.com/AdityaTule/urban-air-quality-assistant" target="_blank" rel="noopener">View on GitHub</a></div>
  </div>
  <div class="gauge" aria-live="polite">
   <svg viewBox="0 0 300 175" role="img" aria-label="Air quality gauge">
@@ -27,7 +29,9 @@
  </div>
 </section>
 
-<section class="panel">
+<section class="steps"><div><b>1</b><h4>Set the air quality</h4><p>Pick a city or enter today’s AQI.</p></div><div><b>2</b><h4>Describe your household</h4><p>Commute, cooking fuel, budget and who is at home.</p></div><div><b>3</b><h4>Get a plan with reasons</h4><p>Every action shows why it works and its impact.</p></div></section>
+<section class="panel" id="profile">
+ <h3>Tell us about your household</h3>
  <div class="grid">
   <div>
    <label for="city">City (sets a typical winter reading)</label>
@@ -82,6 +86,7 @@
  <div id="aiout" aria-live="polite"></div>
 </section>
 <p class="foot">General guidance based on India’s CPCB AQI bands, not medical advice. If someone has trouble breathing, chest pain or wheezing that does not settle, see a doctor.</p>
+<footer class="site"><span>AirWise, built for PromptWars Challenge 06.</span><a href="https://github.com/AdityaTule/urban-air-quality-assistant" target="_blank" rel="noopener">Source on GitHub</a></footer>
 </main>
 <script src="logic.js"></script>
 <script src="app.js"></script>

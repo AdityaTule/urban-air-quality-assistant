@@ -140,7 +140,7 @@ function render() {
   var tint = b[2] + "22";
   document.documentElement.style.setProperty("--cs", tint);
   $("aqiv").textContent = s.aqi;
-  $("num").textContent = s.aqi;
+  countTo($("num"), s.aqi);
   $("cat").textContent = b[1];
   $("risk").textContent = b[3];
   $("arc").setAttribute("stroke-dasharray", Math.min(s.aqi, 500) / 5 + " 100");
@@ -290,3 +290,19 @@ $("aibtn").onclick = async function () {
   }
   btn.disabled = false;
 };
+
+var shown = 0, raf;
+function countTo(el, v) {
+  if (raf && window.cancelAnimationFrame) cancelAnimationFrame(raf);
+  var still = !window.requestAnimationFrame || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still) { el.textContent = shown = v; return; }
+  var from = shown, t0 = null;
+  function step(t) {
+    t0 = t0 || t;
+    var k = Math.min(1, (t - t0) / 500);
+    shown = Math.round(from + (v - from) * k);
+    el.textContent = shown;
+    if (k < 1) raf = requestAnimationFrame(step);
+  }
+  raf = requestAnimationFrame(step);
+}
