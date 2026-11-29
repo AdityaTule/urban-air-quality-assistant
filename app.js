@@ -1,3 +1,4 @@
+var shown = 0, raf; // declared first so the first render() can use them
 /* AirWise UI: reads the form, renders the plan, and calls the optional GenAI helper. Depends on logic.js. */
 var WHO = [
   ["kids", "Children under 12"],
@@ -141,10 +142,9 @@ function render() {
   document.documentElement.style.setProperty("--cs", tint);
   $("aqiv").textContent = s.aqi;
   countTo($("num"), s.aqi);
-  $("mk").style.left = Math.min(100, s.aqi / 5) + "%";
+  setNeedle(s.aqi);
   $("cat").textContent = b[1];
   $("risk").textContent = b[3];
-  $("arc").setAttribute("stroke-dasharray", Math.min(s.aqi, 500) / 5 + " 100");
   $("mask").innerHTML = "<b>Mask guidance.</b> ";
   $("mask").appendChild(document.createTextNode(p.mask));
   fill("routine", p.R, "Today");
@@ -235,6 +235,7 @@ $("copy").onclick = function () {
     b.textContent = "Copy plan";
   }, 1800);
 };
+drawGauge();
 render();
 
 async function askAI(prompt, onText) {
@@ -292,7 +293,6 @@ $("aibtn").onclick = async function () {
   btn.disabled = false;
 };
 
-var shown = 0, raf;
 function countTo(el, v) {
   if (raf && window.cancelAnimationFrame) cancelAnimationFrame(raf);
   var still = !window.requestAnimationFrame || matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -300,10 +300,47 @@ function countTo(el, v) {
   var from = shown, t0 = null;
   function step(t) {
     t0 = t0 || t;
-    var k = Math.min(1, (t - t0) / 500);
-    shown = Math.round(from + (v - from) * k);
+    var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
+    shown = Math.round(from + (v - from) * e);
     el.textContent = shown;
     if (k < 1) raf = requestAnimationFrame(step);
   }
   raf = requestAnimationFrame(step);
+}
+
+function pt(a, r) {
+  var t = Math.PI * (1 + a / 500);
+  return [150 + r * Math.cos(t), 150 + r * Math.sin(t)];
+}
+function drawGauge() {
+  var ns = "http://www.w3.org/2000/svg", lo = 0;
+  BANDS.forEach(function (b) {
+    var p1 = pt(lo + 2, 112), p2 = pt(b[0] - 2, 112), path = document.createElementNS(ns, "path");
+    path.setAttribute("d", "M" + p1[0] + " " + p1[1] + "A112 112 0 0 1 " + p2[0] + " " + p2[1]);
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", b[2]);
+    path.setAttribute("stroke-width", 20);
+    $("bands").appendChild(path);
+    lo = b[0];
+  });
+  [0, 100, 200, 300, 400, 500].forEach(function (v) {
+    var p = pt(v, 136), t = document.createElementNS(ns, "text");
+    t.setAttribute("x", p[0]);
+    t.setAttribute("y", p[1] + 4);
+    t.textContent = v;
+    $("ticks").appendChild(t);
+  });
+}
+var needleDeg = -90, needleLive = false, needleTimer = null;
+function applyNeedle() {
+  $("needle").style.transform = "rotate(" + needleDeg + "deg)";
+}
+function setNeedle(a) {
+  var idx = BANDS.indexOf(band(a));
+  needleDeg = (Math.min(a, 500) / 500) * 180 - 90;
+  [].forEach.call($("bands").children, function (p, i) { p.style.opacity = i === idx ? 1 : 0.35; });
+  if (needleLive) return applyNeedle();
+  if (!needleTimer) { // first load: short pause so the needle visibly sweeps in
+    needleTimer = setTimeout(function () { needleLive = true; applyNeedle(); }, 350);
+  }
 }
