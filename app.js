@@ -142,7 +142,8 @@ function render() {
   document.documentElement.style.setProperty("--cs", tint);
   $("aqiv").textContent = s.aqi;
   countTo($("num"), s.aqi);
-  setNeedle(s.aqi);
+  $("arc").setAttribute("stroke-dasharray", Math.min(s.aqi, 500) / 5 + " 100");
+  $("mk").style.left = Math.min(100, s.aqi / 5) + "%";
   $("cat").textContent = b[1];
   $("risk").textContent = b[3];
   $("mask").innerHTML = "<b>Mask guidance.</b> ";
@@ -235,7 +236,6 @@ $("copy").onclick = function () {
     b.textContent = "Copy plan";
   }, 1800);
 };
-drawGauge();
 render();
 
 async function askAI(prompt, onText) {
@@ -306,41 +306,4 @@ function countTo(el, v) {
     if (k < 1) raf = requestAnimationFrame(step);
   }
   raf = requestAnimationFrame(step);
-}
-
-function pt(a, r) {
-  var t = Math.PI * (1 + a / 500);
-  return [150 + r * Math.cos(t), 150 + r * Math.sin(t)];
-}
-function drawGauge() {
-  var ns = "http://www.w3.org/2000/svg", lo = 0;
-  BANDS.forEach(function (b) {
-    var p1 = pt(lo + 2, 112), p2 = pt(b[0] - 2, 112), path = document.createElementNS(ns, "path");
-    path.setAttribute("d", "M" + p1[0] + " " + p1[1] + "A112 112 0 0 1 " + p2[0] + " " + p2[1]);
-    path.setAttribute("fill", "none");
-    path.setAttribute("stroke", b[2]);
-    path.setAttribute("stroke-width", 20);
-    $("bands").appendChild(path);
-    lo = b[0];
-  });
-  [0, 100, 200, 300, 400, 500].forEach(function (v) {
-    var p = pt(v, 136), t = document.createElementNS(ns, "text");
-    t.setAttribute("x", p[0]);
-    t.setAttribute("y", p[1] + 4);
-    t.textContent = v;
-    $("ticks").appendChild(t);
-  });
-}
-var needleDeg = -90, needleLive = false, needleTimer = null;
-function applyNeedle() {
-  $("needle").style.transform = "rotate(" + needleDeg + "deg)";
-}
-function setNeedle(a) {
-  var idx = BANDS.indexOf(band(a));
-  needleDeg = (Math.min(a, 500) / 500) * 180 - 90;
-  [].forEach.call($("bands").children, function (p, i) { p.style.opacity = i === idx ? 1 : 0.35; });
-  if (needleLive) return applyNeedle();
-  if (!needleTimer) { // first load: short pause so the needle visibly sweeps in
-    needleTimer = setTimeout(function () { needleLive = true; applyNeedle(); }, 350);
-  }
 }
