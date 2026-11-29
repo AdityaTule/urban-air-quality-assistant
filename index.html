@@ -10,12 +10,14 @@
 <body>
 <header class="nav"><div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="var(--c)"/><path d="M6 11h10a3 3 0 1 0-3-3M6 15h14a3 3 0 1 1-3 3M6 19h7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>AirWise</div><div class="navr"><button class="alt" id="copy" type="button">Copy plan</button><button class="alt" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button></div></header>
 <main>
-<section class="top">
+<section class="top hero">
+ <svg class="sky" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110V72h40V50h30v22h30V32h45v40h25V56h40v16h35V22h50v50h30V62h40V42h35v30h45V26h40v46h30V58h50V36h45v36h35V64h40V46h35v26h45V30h40v42h30V56h45V40h40v32h50V62h40V48h35v24h45V42h40v30h30V58h45V110Z"/></svg>
  <div>
   <span class="badge">GenAI-powered, built for smog season</span>
   <h1>Breathe easier through smog season</h1>
   <p class="lead">Tell us the air quality and how your household lives. You get a plan for today, and the reason behind each step.</p>
   <div class="cta"><a class="btn" href="#profile">Build my plan</a><a class="btn alt" href="https://github.com/AdityaTule/urban-air-quality-assistant" target="_blank" rel="noopener">View on GitHub</a></div>
+  <ul class="facts"><li><b>6</b>CPCB AQI bands</li><li><b>25+</b>tailored actions</li><li><b>0</b>data leaves your browser</li></ul>
  </div>
  <div class="gauge" aria-live="polite">
   <svg viewBox="0 0 300 175" role="img" aria-label="Air quality gauge">
@@ -26,11 +28,12 @@
   </svg>
   <div class="cat" id="cat"></div>
   <p class="risk" id="risk"></p>
+  <div class="scale" aria-hidden="true"><span id="mk"></span></div>
  </div>
 </section>
 
 <section class="steps"><div><b>1</b><h4>Set the air quality</h4><p>Pick a city or enter today’s AQI.</p></div><div><b>2</b><h4>Describe your household</h4><p>Commute, cooking fuel, budget and who is at home.</p></div><div><b>3</b><h4>Get a plan with reasons</h4><p>Every action shows why it works and its impact.</p></div></section>
-<section class="panel" id="profile">
+<div class="dash"><aside><section class="panel" id="profile">
  <h3>Tell us about your household</h3>
  <div class="grid">
   <div>
@@ -62,9 +65,7 @@
   <div class="lab" style="margin-top:14px">What you already have</div>
   <div class="chips" id="have"></div>
  </div>
-</section>
-
-<div class="mask" id="mask"></div>
+</section></aside><div class="res"><div class="mask" id="mask"></div>
 <section class="stats" aria-label="Health snapshot">
  <div class="stat"><div class="k">Breathing load today</div><div class="v" id="cig"></div><div class="s">cigarettes a day, a rule-of-thumb equivalent</div><div class="s" id="pm"></div></div>
  <div class="stat"><div class="k">Time outdoors</div><div class="v" id="out"></div><div class="s">for healthy adults. Sensitive groups should cut back more.</div></div>
@@ -85,6 +86,7 @@
  <p class="sub" style="margin:6px 0 0;font-size:.85rem">Without a key you get an offline plan built from the rules above. A key stays in this tab and is sent only to api.anthropic.com. Use a key with a spending limit.</p>
  <div id="aiout" aria-live="polite"></div>
 </section>
+</div></div>
 <p class="foot">General guidance based on India’s CPCB AQI bands, not medical advice. If someone has trouble breathing, chest pain or wheezing that does not settle, see a doctor.</p>
 <footer class="site"><span>AirWise, built for PromptWars Challenge 06.</span><a href="https://github.com/AdityaTule/urban-air-quality-assistant" target="_blank" rel="noopener">Source on GitHub</a></footer>
 </main>

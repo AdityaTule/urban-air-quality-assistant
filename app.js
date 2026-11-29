@@ -141,6 +141,7 @@ function render() {
   document.documentElement.style.setProperty("--cs", tint);
   $("aqiv").textContent = s.aqi;
   countTo($("num"), s.aqi);
+  $("mk").style.left = Math.min(100, s.aqi / 5) + "%";
   $("cat").textContent = b[1];
   $("risk").textContent = b[3];
   $("arc").setAttribute("stroke-dasharray", Math.min(s.aqi, 500) / 5 + " 100");
